@@ -1,38 +1,60 @@
-# Khagur
+# খেজুর বাজার — খেজুর বিক্রির ল্যান্ডিং পেজ (Next.js)
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+মোবাইল-ফার্স্ট, বাংলা ভাষার খেজুর বিক্রির ওয়েবসাইট। `req.md`-এর রিকয়ারমেন্ট অনুযায়ী তৈরি।
 
-## Getting Started
-
-First, run the development server:
+## চালানোর নিয়ম
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # তারপর .env.local-এ মান বসান (অন্তত ADMIN_PASSWORD)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+প্রোডাকশন: `npm run build` তারপর `npm start`।
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## কোথায় কী বদলাবেন
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| কী বদলাবেন | ফাইল |
+| --- | --- |
+| ব্র্যান্ড নাম, হটলাইন, হোয়াটসঅ্যাপ, ঠিকানা, ট্রেড লাইসেন্স, বিকাশ/নগদ নম্বর, রমজানের তারিখ | `src/lib/site.ts` |
+| খেজুরের জাত, দাম, আগের দাম, স্টক (`inStock`), কম্বো ও গিফট বক্স | `src/lib/products.ts` |
+| ডেলিভারি চার্জ, ফ্রি ডেলিভারির সীমা, পরিমাণ ছাড়, অগ্রিমের নিয়ম | `src/lib/pricing.ts` |
+| FAQ, পুষ্টিগুণ, "কেন আমরা", **আসল** কাস্টমার রিভিউ, ছবির গ্যালারি | `src/lib/content.ts` |
+| জেলা ও থানা/উপজেলা | `src/lib/locations.ts` |
+| ছবি | `public/images/` |
+| Pixel, GA4, GTM, TikTok, CAPI, SMS, অ্যাডমিন পাসওয়ার্ড | `.env.local` |
 
-## Learn More
+## পেজসমূহ
 
-To learn more about Next.js, take a look at the following resources:
+- `/` — ল্যান্ডিং পেজ (টপ বার → হিরো → ট্রাস্ট ব্যাজ → প্রোডাক্ট → কম্বো → কেন আমরা → পুষ্টিগুণ → ছবি ও রিভিউ → ডেলিভারি → গিফট/হোলসেল → অর্ডার ফর্ম → FAQ → ফুটার → মোবাইল স্টিকি বার)
+- `/thank-you` — অর্ডারের পর ধন্যবাদ পেজ (হোয়াটসঅ্যাপ কনফার্মেশন বাটন)
+- `/admin` — অ্যাডমিন প্যানেল: অর্ডার তালিকা, স্ট্যাটাস, পেমেন্ট যাচাই, নোট, ইনকমপ্লিট অর্ডার, কোটেশন, রিপোর্ট (দৈনিক/জেলা/প্রোডাক্ট), কুরিয়ারের জন্য CSV
+- `/admin/invoice?id=…` — ইনভয়েস ও প্যাকেট স্টিকার প্রিন্ট
+- `/return-policy`, `/privacy-policy`, `/terms` — পলিসি পেজ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## যা কাজ করে
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- অর্ডার ফর্ম: ১১ ডিজিট নম্বর যাচাই (০১৩–০১৯, বাংলা/ইংরেজি সংখ্যা), ৬৪ জেলা ও থানা ড্রপডাউন, রিয়েল-টাইম সামারি
+- ডেলিভারি চার্জ স্বয়ংক্রিয়: ঢাকা শহর / ঢাকার আশপাশ / ঢাকার বাইরে, নির্দিষ্ট অঙ্কের বেশি হলে ফ্রি
+- পরিমাণ ছাড় (২ কেজিতে ৫%, ৫ কেজিতে ১০%), কম্বো অফার, স্টক আউট হলে প্রি-অর্ডার
+- পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ/নগদ/রকেট (ম্যানুয়াল TrxID), বড় অর্ডারে অগ্রিম
+- দাম সবসময় সার্ভারে নতুন করে হিসাব হয় (ব্রাউজার থেকে দাম বদলানো যায় না)
+- স্প্যাম/ফেক অর্ডার: honeypot, রেট লিমিট, একই নম্বরে ৩০ মিনিটের মধ্যে একই অর্ডার ডুপ্লিকেট হিসেবে ধরা
+- ইনকমপ্লিট অর্ডার ক্যাপচার (নম্বর দিয়ে চলে গেলে অ্যাডমিনে দেখাবে)
+- Meta Pixel + Conversions API (একই event_id দিয়ে ডিডুপ্লিকেশন), GA4/GTM, TikTok, UTM সংরক্ষণ
+- সোশ্যাল প্রুফ পপআপ — শুধু আসল অর্ডার থেকে
+- SEO: মেটা ট্যাগ, Product + FAQ স্কিমা, sitemap.xml, robots.txt
+- ছবি স্বয়ংক্রিয়ভাবে AVIF/WebP, লেজি লোড; বাংলা ফন্ট (Hind Siliguri) সাবসেট
 
-## Deploy on Vercel
+## হোস্টিং নিয়ে জরুরি কথা
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+অর্ডার এখন `data/` ফোল্ডারে JSON ফাইলে সেভ হয়। এটা **নিজস্ব VPS/সার্ভারে** (যেমন pm2 দিয়ে `npm start`) ঠিকমতো চলবে।
+Vercel-এর মতো সার্ভারলেস হোস্টিংয়ে ফাইল স্থায়ী হয় না — সেখানে চালাতে হলে `src/lib/store.ts`-এর ফাংশনগুলো
+একটি ডেটাবেসে (Postgres/Supabase/MySQL) বদলাতে হবে। বাকি কোড বদলাতে হবে না।
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## পরের ফেজে যা বাকি
+
+- বিকাশ/নগদ/SSLCommerz অটোমেটিক পেমেন্ট গেটওয়ে (এখন ম্যানুয়াল TrxID যাচাই)
+- Steadfast/Pathao/RedX API দিয়ে সরাসরি কুরিয়ার বুকিং (এখন CSV এক্সপোর্ট)
+- SMS — `.env.local`-এ `SMS_API_URL` দিলেই অর্ডার ও স্ট্যাটাস SMS যাবে
+- আসল রিভিউ যোগ (`src/lib/content.ts`), লোগো ও ভিডিও

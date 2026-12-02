@@ -11,14 +11,15 @@ import { taka, toBn } from "@/lib/format";
 /* ---------------- ১. টপ বার ---------------- */
 export function TopBar() {
   return (
-    <div className="bg-leaf text-white text-sm">
+    <div className="bg-leaf text-[13px] text-white sm:text-sm">
       <div className="container-x flex items-center justify-between gap-2 px-4 py-2">
-        <p className="flex items-center gap-1.5 font-medium">
+        <p className="flex items-center gap-1.5 whitespace-nowrap font-medium">
           <Icon name="truck" className="size-4 shrink-0" />
-          সারা বাংলাদেশে ক্যাশ অন ডেলিভারি
+          <span className="sm:hidden">সারাদেশে ক্যাশ অন ডেলিভারি</span>
+          <span className="hidden sm:inline">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span>
         </p>
-        <a href={telLink} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">
-          <Icon name="phone" className="size-4" />
+        <a href={telLink} className="flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 font-semibold hover:bg-white/25 sm:gap-1.5 sm:px-3">
+          <Icon name="phone" className="size-3.5 sm:size-4" />
           <span className="hidden sm:inline">হটলাইন:</span> {SITE.hotlineDisplay}
         </a>
       </div>
@@ -41,7 +42,7 @@ export function Header() {
           <a href="#gift" className="hover:text-leaf-mid">গিফট ও হোলসেল</a>
           <a href="#faq" className="hover:text-leaf-mid">প্রশ্নোত্তর</a>
         </nav>
-        <a href="#order" className="btn btn-primary min-h-10 px-4 py-2 text-sm md:text-base">অর্ডার করুন</a>
+        <a href="#order" className="btn btn-primary min-h-10 whitespace-nowrap px-4 py-2 text-sm md:text-base">অর্ডার করুন</a>
       </div>
     </header>
   );
@@ -52,7 +53,7 @@ export function Hero() {
   const d2 = QTY_DISCOUNTS[1];
   const d5 = QTY_DISCOUNTS[0];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-dark to-brand text-white">
+    <section className="relative overflow-hidden bg-linear-to-b from-brand-dark to-brand text-white">
       <div className="container-x grid items-center gap-8 px-4 pb-10 pt-6 md:grid-cols-2 md:gap-12 md:py-16">
         <div className="order-2 md:order-1">
           <Countdown />
@@ -83,7 +84,7 @@ export function Hero() {
           </div>
         </div>
         <div className="order-1 md:order-2">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-gold/40">
+          <div className="relative aspect-video overflow-hidden rounded-2xl shadow-2xl ring-4 ring-gold/40 md:aspect-3/2">
             <Image
               src="/images/hero-varieties.jpg"
               alt="বাটিতে সাজানো আজওয়া, সুক্করি, মেডজুল সহ বিভিন্ন জাতের খেজুর"
@@ -133,7 +134,7 @@ export function WhyUs() {
   return (
     <section id="why" className="section bg-white">
       <div className="container-x grid items-center gap-10 md:grid-cols-2">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl md:aspect-[4/5]">
+        <div className="relative aspect-3/2 overflow-hidden rounded-2xl md:aspect-4/3">
           <Image
             src="/images/date-tree.jpg"
             alt="গাছ থেকে সদ্য তোলা টাটকা খেজুর"
@@ -266,7 +267,7 @@ export function DeliveryInfo() {
           <h2 className="heading mt-2">সারা বাংলাদেশে ৬৪ জেলায় ডেলিভারি</h2>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl ring-1 ring-sand">
+          <div className="self-start overflow-hidden rounded-2xl ring-1 ring-sand">
             <table className="w-full text-left text-[15px]">
               <thead className="bg-brand text-white">
                 <tr>
@@ -279,8 +280,8 @@ export function DeliveryInfo() {
                 {zones.map((z) => (
                   <tr key={z.label} className="border-t border-sand bg-cream/50">
                     <td className="px-4 py-3">{z.label}</td>
-                    <td className="px-4 py-3 font-bold text-brand-dark">{taka(z.charge)}</td>
-                    <td className="px-4 py-3">{z.time}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-bold text-brand-dark">{taka(z.charge)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{z.time}</td>
                   </tr>
                 ))}
                 <tr className="border-t border-sand bg-leaf-mid/10">
@@ -295,7 +296,7 @@ export function DeliveryInfo() {
             {[
               { t: "ক্যাশ অন ডেলিভারি", d: "পণ্য হাতে পেয়ে, দেখে তারপর টাকা দিন। কোনো অগ্রিম লাগবে না।" },
               { t: "বিকাশ / নগদ / রকেট", d: "চাইলে আগেই মোবাইল ব্যাংকিংয়ে পেমেন্ট করে ট্রানজ্যাকশন আইডি দিন।" },
-              { t: "বড় অর্ডারে অগ্রিম", d: "৳৮,০০০+ অর্ডারে শুধু ডেলিভারি চার্জ অগ্রিম — ফেক অর্ডার ঠেকাতে।" },
+              { t: "বড় অর্ডারে অগ্রিম", d: "৳৮,০০০+ অর্ডারে মাত্র ৳২০০ অগ্রিম, বাকি টাকা ডেলিভারির সময় — ফেক অর্ডার ঠেকাতে।" },
               { t: "কুরিয়ার পার্টনার", d: "Steadfast, Pathao, RedX — ট্র্যাকিং নম্বর SMS-এ পাঠানো হবে।" },
             ].map((x) => (
               <div key={x.t} className="flex gap-3 rounded-xl bg-cream p-4">
@@ -425,8 +426,8 @@ export function StickyBar() {
     <>
       <div className="h-[76px] md:hidden" aria-hidden="true" />
       <div className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto_auto_auto] gap-2 border-t border-sand bg-white/95 p-2.5 backdrop-blur md:hidden">
-        <a href="#order" className="btn btn-primary min-h-12 px-3 text-base">অর্ডার করুন</a>
-        <a href={telLink} aria-label="কল করুন" className="btn min-h-12 bg-brand px-3.5 text-white">
+        <a href="#order" className="btn btn-primary min-h-12 whitespace-nowrap px-3 text-base">অর্ডার করুন</a>
+        <a href={telLink} aria-label="কল করুন" className="btn size-12 bg-brand p-0 text-white">
           <Icon name="phone" className="size-5" />
         </a>
         <a
@@ -434,11 +435,11 @@ export function StickyBar() {
           target="_blank"
           rel="noopener"
           aria-label="হোয়াটসঅ্যাপ"
-          className="btn min-h-12 bg-[#25D366] px-3.5 text-white"
+          className="btn size-12 bg-[#25D366] p-0 text-white"
         >
           <WhatsAppIcon className="size-5" />
         </a>
-        <a href={SITE.messenger} target="_blank" rel="noopener" aria-label="মেসেঞ্জার" className="btn min-h-12 bg-[#0084FF] px-3.5 text-white">
+        <a href={SITE.messenger} target="_blank" rel="noopener" aria-label="মেসেঞ্জার" className="btn size-12 bg-[#0084FF] p-0 text-white">
           <MessengerIcon className="size-5" />
         </a>
       </div>

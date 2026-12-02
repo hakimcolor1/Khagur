@@ -48,7 +48,7 @@ export const PRODUCTS: Product[] = [
     origin: "সৌদি আরব (মদিনা)",
     image: "/images/combo-box.jpg",
     imageAlt: "কালো রঙের নরম আজওয়া খেজুর",
-    imagePosition: "50% 92%",
+    imagePosition: "50% 97%",
     taste: ["নরম", "হালকা মিষ্টি", "কালচে"],
     description: "মদিনার বিখ্যাত কালো খেজুর। নরম, হালকা মিষ্টি, সুন্নাহর খেজুর হিসেবে পরিচিত।",
     inStock: true,

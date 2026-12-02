@@ -1,4 +1,4 @@
-import { calculate, type CartItem } from "@/lib/pricing";
+import { ADVANCE_AMOUNT, calculate, type CartItem } from "@/lib/pricing";
 import { isValidLocation } from "@/lib/locations";
 import { normalizePhone, taka } from "@/lib/format";
 import { addOrder, getOrders, markLeadConverted, newId, type Order, type PaymentMethod } from "@/lib/store";
@@ -24,7 +24,9 @@ export async function POST(req: Request) {
   // বট ফাঁদ (honeypot): মানুষ এই ফিল্ড দেখে না, বট পূরণ করে
   if (str(body.website)) return Response.json({ ok: true, id: "OK" });
 
-  if (!rateLimit(`order-ip:${ip}`, 5, 60 * 60 * 1000)) {
+  // বাংলাদেশের মোবাইল নেটওয়ার্কে অনেক গ্রাহক একই IP শেয়ার করে (CGNAT),
+  // তাই IP লিমিট শুধু বট-বার্স্ট ঠেকাতে; আসল স্প্যাম কন্ট্রোল নিচে নম্বর-ভিত্তিক।
+  if (!rateLimit(`order-ip:${ip}`, 30, 10 * 60 * 1000)) {
     return fail("অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন বা আমাদের কল করুন।", 429);
   }
 
@@ -58,7 +60,7 @@ export async function POST(req: Request) {
 
   if (method !== "cod" && trxId.length < 6) return fail("পেমেন্টের ট্রানজ্যাকশন আইডি (TrxID) দিন।");
   if (method === "cod" && t.advanceRequired && advanceTrxId.length < 6) {
-    return fail("এই অর্ডারে ডেলিভারি চার্জ অগ্রিম পাঠিয়ে ট্রানজ্যাকশন আইডি দিন।");
+    return fail(`এই অর্ডারে ${taka(ADVANCE_AMOUNT)} অগ্রিম পাঠিয়ে ট্রানজ্যাকশন আইডি দিন।`);
   }
 
   if (!rateLimit(`order-phone:${phone}`, 3, 24 * 60 * 60 * 1000)) {

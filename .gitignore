@@ -55,3 +55,7 @@ desktop.ini
 
 # runtime data (orders, leads, quotes — customer info, never commit)
 /data/
+/data
+
+.vercel
+.env*

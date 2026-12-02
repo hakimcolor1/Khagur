@@ -61,7 +61,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => [...prev, { productId: "ajwa", packId: "1kg", qty: 1 }]);
   }, []);
 
-  const clear = useCallback(() => setItems([]), []);
+  // অর্ডার সফল হলে কার্ট আবার শুরুর অবস্থায়
+  const clear = useCallback(() => {
+    setItems([DEFAULT_ITEM]);
+    setIsDefault(true);
+  }, []);
 
   const value = useMemo(() => ({ items, add, update, remove, addLine, clear }), [items, add, update, remove, addLine, clear]);
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;

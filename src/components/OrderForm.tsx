@@ -6,7 +6,7 @@ import { useCart } from "./CartContext";
 import { Icon } from "./Icon";
 import { ALL_PRODUCTS, findProduct } from "@/lib/products";
 import { DISTRICTS, DISTRICT_NAMES } from "@/lib/locations";
-import { calculate, DELIVERY, FREE_DELIVERY_MIN } from "@/lib/pricing";
+import { ADVANCE_AMOUNT, ADVANCE_REQUIRED_MIN, calculate, DELIVERY, FREE_DELIVERY_MIN } from "@/lib/pricing";
 import { normalizePhone, taka, toBn } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { getUtm, track } from "@/lib/track";
@@ -23,7 +23,7 @@ type Errors = Partial<Record<"name" | "phone" | "address" | "district" | "thana"
 
 export function OrderForm() {
   const router = useRouter();
-  const { items, update, remove, addLine } = useCart();
+  const { items, update, remove, addLine, clear } = useCart();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -52,19 +52,18 @@ export function OrderForm() {
   }
 
   // ---------- ইনকমপ্লিট অর্ডার ক্যাপচার ----------
-  const submitted = useRef(false);
+  const orderedPhone = useRef(""); // যে নম্বর থেকে এইমাত্র অর্ডার হলো, সেটা আর লিড হিসেবে যাবে না
   const leadRef = useRef({ phone: "", name: "", district: "", items: "" });
-  leadRef.current = {
-    phone,
-    name,
-    district,
-    items: totals.lines.map((l) => `${l.name} ${l.packLabel} x${l.qty}`).join(", "),
-  };
+  const itemsText = totals.lines.map((l) => `${l.name} ${l.packLabel} x${l.qty}`).join(", ");
+  useEffect(() => {
+    leadRef.current = { phone, name, district, items: itemsText };
+  }, [phone, name, district, itemsText]);
   const lastSentLead = useRef("");
 
   function sendLead(beacon = false) {
     const data = leadRef.current;
-    if (submitted.current || !normalizePhone(data.phone)) return;
+    const p = normalizePhone(data.phone);
+    if (!p || p === orderedPhone.current) return;
     const payload = JSON.stringify(data);
     if (payload === lastSentLead.current) return;
     lastSentLead.current = payload;
@@ -85,7 +84,6 @@ export function OrderForm() {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onHide);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ---------- ভ্যালিডেশন ----------
@@ -127,7 +125,7 @@ export function OrderForm() {
       });
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json.message || "অর্ডার করা যায়নি।");
-      submitted.current = true;
+      orderedPhone.current = normalizePhone(phone) ?? "";
       sessionStorage.setItem(
         "lastOrder",
         JSON.stringify({
@@ -146,6 +144,17 @@ export function OrderForm() {
         }),
       );
       router.push(`/thank-you?id=${encodeURIComponent(json.id)}`);
+      // Next.js আগের পেজের অবস্থা মনে রাখে — ফিরে এলে যেন নতুন অর্ডার করা যায়।
+      // নাম/নম্বর/ঠিকানা রাখা হলো (আবার অর্ডারে সুবিধা), বাকি সব রিসেট।
+      clear();
+      setNote("");
+      setGiftWrap(false);
+      setMethod("cod");
+      setTrxId("");
+      setAdvanceTrxId("");
+      setErrors({});
+      setSubmitting(false);
+      started.current = false;
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "অর্ডার করা যায়নি।");
       setSubmitting(false);
@@ -159,7 +168,7 @@ export function OrderForm() {
   const payNumber = method === "cod" ? SITE.payment.bkash : SITE.payment[method];
 
   return (
-    <section id="order" className="section scroll-mt-14 bg-gradient-to-b from-sand/70 to-cream">
+    <section id="order" className="section scroll-mt-16 bg-linear-to-b from-sand/70 to-cream">
       <div className="container-x">
         <div className="text-center">
           <span className="eyebrow">অর্ডার ফর্ম</span>
@@ -390,8 +399,8 @@ export function OrderForm() {
               {method === "cod" && totals.advanceRequired && (
                 <div className="mt-4 rounded-xl border border-gold/50 bg-gold/10 p-4 text-[15px]">
                   <p>
-                    ৳৮,০০০+ অর্ডারে ফেক অর্ডার ঠেকাতে শুধু ডেলিভারি চার্জ{" "}
-                    <b>{taka(totals.delivery || DELIVERY.outside.charge)}</b> বিকাশ <b className="font-mono">{SITE.payment.bkash}</b>-এ অগ্রিম পাঠান। বাকি টাকা ডেলিভারির সময়।
+                    {taka(ADVANCE_REQUIRED_MIN)}+ অর্ডারে ফেক অর্ডার ঠেকাতে মাত্র <b>{taka(ADVANCE_AMOUNT)}</b> বিকাশ{" "}
+                    <b className="font-mono">{SITE.payment.bkash}</b>-এ অগ্রিম পাঠান। বাকি {taka(totals.total - ADVANCE_AMOUNT)} ডেলিভারির সময়।
                   </p>
                   <label className="mt-3 grid gap-1">
                     <span className="text-sm font-semibold">অগ্রিমের ট্রানজ্যাকশন আইডি *</span>
