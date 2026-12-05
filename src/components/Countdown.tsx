@@ -17,13 +17,15 @@ export function Countdown() {
     return () => clearInterval(t);
   }, []);
 
+  const pill =
+    "inline-flex flex-wrap items-center gap-x-2 rounded-2xl bg-gold/15 px-3.5 py-1.5 text-sm font-semibold text-gold-light ring-1 ring-gold/35 sm:rounded-full";
   if (left === null || left <= 0) {
-    return <span className="eyebrow bg-gold/20 text-gold-light">সারা বছর সতেজ স্টক</span>;
+    return <span className={pill}>সারা বছর সতেজ স্টক</span>;
   }
   const days = Math.floor(left / 86_400_000);
   const hours = Math.floor((left % 86_400_000) / 3_600_000);
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-2 rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gold-light">
+    <span className={pill}>
       🌙 রমজান আসতে বাকি আনুমানিক {toBn(days)} দিন {toBn(hours)} ঘণ্টা — আগেভাগে স্টক করুন
     </span>
   );

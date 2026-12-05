@@ -21,7 +21,10 @@ export type Product = {
   image: string;
   imageAlt: string;
   imagePosition?: string; // ছবির কোন অংশ দেখাবে (object-position)
-  taste: string[]; // নরম / আঠালো / মিষ্টি ...
+  taste: string[]; // নরম / আঠালো / মিষ্টি ... (কম্বোতে: বক্সে কী কী থাকছে)
+  /** স্বাদের মাপ ১–৫ — কার্ডে মিটার হিসেবে দেখায় (শুধু একক খেজুরে) */
+  sweetness?: number;
+  softness?: number;
   description: string;
   inStock: boolean;
   badge?: string;
@@ -50,6 +53,8 @@ export const PRODUCTS: Product[] = [
     imageAlt: "কালো রঙের নরম আজওয়া খেজুর",
     imagePosition: "50% 97%",
     taste: ["নরম", "হালকা মিষ্টি", "কালচে"],
+    sweetness: 3,
+    softness: 4,
     description: "মদিনার বিখ্যাত কালো খেজুর। নরম, হালকা মিষ্টি, সুন্নাহর খেজুর হিসেবে পরিচিত।",
     inStock: true,
     badge: "বেস্ট সেলার",
@@ -64,6 +69,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/mabroom.jpg",
     imageAlt: "লম্বা লালচে-বাদামি মাবরুম খেজুর",
     taste: ["চিবানো যায়", "কম মিষ্টি", "লম্বা"],
+    sweetness: 2,
+    softness: 3,
     description: "লম্বা, লালচে-বাদামি, হালকা চিবানো স্বাদ। যাঁরা কম মিষ্টি পছন্দ করেন তাঁদের জন্য।",
     inStock: true,
     packs: makePacks(1250, 1450),
@@ -77,6 +84,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/sukkari.jpg",
     imageAlt: "সোনালি রঙের নরম সুক্করি খেজুর",
     taste: ["খুব নরম", "মধুর মতো মিষ্টি", "সোনালি"],
+    sweetness: 5,
+    softness: 5,
     description: "সোনালি রঙ, মুখে গলে যায়, মধুর মতো মিষ্টি। ইফতারে সবার প্রিয়।",
     inStock: true,
     badge: "জনপ্রিয়",
@@ -91,6 +100,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/medjool.jpg",
     imageAlt: "বড় আকারের রসালো মেডজুল খেজুর",
     taste: ["বড় সাইজ", "রসালো", "ক্যারামেল স্বাদ"],
+    sweetness: 4,
+    softness: 5,
     description: "খেজুরের রাজা — বড়, রসালো, ক্যারামেলের মতো স্বাদ। উপহারের জন্য সেরা।",
     inStock: true,
     badge: "প্রিমিয়াম",
@@ -105,6 +116,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/safawi.jpg",
     imageAlt: "গাঢ় বাদামি সফাওয়ি খেজুর",
     taste: ["নরম", "মাঝারি মিষ্টি", "গাঢ় রঙ"],
+    sweetness: 3,
+    softness: 4,
     description: "গাঢ় বাদামি, নরম ও মাঝারি মিষ্টি। প্রতিদিন খাওয়ার জন্য দারুণ।",
     inStock: true,
     packs: makePacks(1100, 1300),
@@ -118,6 +131,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/mariam.jpg",
     imageAlt: "লালচে রঙের মরিয়ম খেজুর",
     taste: ["আঠালো", "মিষ্টি", "লালচে"],
+    sweetness: 4,
+    softness: 4,
     description: "লালচে রঙের আঠালো ও মিষ্টি খেজুর। দামে সাশ্রয়ী, স্বাদে অসাধারণ।",
     inStock: true,
     packs: makePacks(950, 1100),
@@ -131,6 +146,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/kalmi.jpg",
     imageAlt: "হাতে রাখা কালমি খেজুর",
     taste: ["চিবানো যায়", "মাঝারি মিষ্টি", "লম্বা"],
+    sweetness: 3,
+    softness: 3,
     description: "লম্বা ও শক্ত-নরম মিশ্রণ, মাঝারি মিষ্টি। সতেজ ও টাটকা স্টক।",
     inStock: true,
     packs: makePacks(1050, 1250),
@@ -144,6 +161,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/deglet-noor.jpg",
     imageAlt: "স্বচ্ছ সোনালি ডেগলেট নূর খেজুর",
     taste: ["হালকা মিষ্টি", "স্বচ্ছ সোনালি", "আধা-শুকনো"],
+    sweetness: 2,
+    softness: 2,
     description: "আলোয় স্বচ্ছ দেখা যায় এমন সোনালি খেজুর। হালকা মিষ্টি, বাদামের মতো ঘ্রাণ।",
     inStock: true,
     packs: makePacks(750, 900),
@@ -157,6 +176,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/khudri.jpg",
     imageAlt: "হালকা বাদামি খুদরি খেজুর",
     taste: ["চিবানো যায়", "কম মিষ্টি", "সাশ্রয়ী"],
+    sweetness: 2,
+    softness: 2,
     description: "হালকা বাদামি, কম মিষ্টি। পরিবারের প্রতিদিনের জন্য সবচেয়ে সাশ্রয়ী।",
     inStock: true,
     packs: makePacks(650, 780),
@@ -170,6 +191,8 @@ export const PRODUCTS: Product[] = [
     image: "/images/sagai.jpg",
     imageAlt: "দুই রঙের সাগাই খেজুর — অর্ধেক বাদামি, অর্ধেক সোনালি",
     taste: ["মচমচে আগা", "মিষ্টি", "দুই রঙ"],
+    sweetness: 4,
+    softness: 3,
     description: "অর্ধেক নরম বাদামি, অর্ধেক মচমচে সোনালি — দুই রকম স্বাদ এক খেজুরে।",
     inStock: true,
     packs: makePacks(1050, 1200),

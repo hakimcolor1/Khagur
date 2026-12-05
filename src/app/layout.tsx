@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri } from "next/font/google";
+import { Hind_Siliguri, Noto_Serif_Bengali } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -8,6 +8,14 @@ const bangla = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-bangla",
+  display: "swap",
+});
+
+// শিরোনামের জন্য সেরিফ ফন্ট — প্রিমিয়াম ভাব আনে
+const banglaDisplay = Noto_Serif_Bengali({
+  subsets: ["bengali", "latin"],
+  weight: ["600", "700"],
+  variable: "--font-bangla-display",
   display: "swap",
 });
 
@@ -45,7 +53,7 @@ const TIKTOK_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" className={bangla.variable}>
+    <html lang="bn" className={`${bangla.variable} ${banglaDisplay.variable}`}>
       <body>
         {children}
 
