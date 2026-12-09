@@ -231,7 +231,7 @@ export function OrderForm() {
   return (
     <section
       id="order"
-      className="section scroll-mt-16 bg-linear-to-b from-sand/70 to-cream"
+      className="section scroll-mt-16 bg-sand/40"
     >
       <div className="container-x">
         <div className="text-center">

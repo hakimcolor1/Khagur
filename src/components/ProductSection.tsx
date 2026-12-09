@@ -326,7 +326,7 @@ export function ProductSection() {
   const list = PRODUCTS.filter(active.test);
 
   return (
-    <section id="products" className="section">
+    <section id="products" className="section bg-white">
       <div className="container-x">
         <div className="text-center">
           <h2 className="heading">পছন্দের খেজুর বেছে নিন</h2>

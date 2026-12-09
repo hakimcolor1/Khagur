@@ -18,7 +18,7 @@ export function TopBar() {
           <Icon name="truck" className="size-4 shrink-0" />
           <span className="sm:hidden">সারাদেশে ক্যাশ অন ডেলিভারি</span>
           <span className="hidden sm:inline">
-            সারা বাংলাদেশে ক্যাশ অন ডেলিভারি
+            সারা বাংলাদেশে ক্যাশ অন ডেলিভারি · {taka(FREE_DELIVERY_MIN)}+ অর্ডারে ডেলিভারি ফ্রি
           </span>
         </p>
         <a
@@ -39,7 +39,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-sand bg-cream/95 backdrop-blur">
       <div className="container-x flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2">
-          <span className="font-display flex size-9 items-center justify-center rounded-lg bg-brand-dark text-base font-bold text-gold-light">
+          <span className="font-display flex size-9 items-center justify-center rounded-full bg-brand-dark text-base font-bold text-gold-light ring-2 ring-gold/30">
             খ
           </span>
           <span className="font-display text-xl font-bold text-brand-dark">
@@ -113,7 +113,7 @@ export function Hero() {
             ))}
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#order" className="btn btn-gold px-7 text-lg">
+            <a href="#order" className="btn btn-gold px-8 py-4 text-lg shadow-md">
               এখনই অর্ডার করুন <Icon name="arrow" className="size-5" />
             </a>
             <a href="#products" className="btn btn-ghost-light">
@@ -158,7 +158,7 @@ export function TrustBadges() {
         {BADGES.map((b, i) => (
           <li
             key={b.text}
-            className={`flex items-center gap-2.5 px-3 py-3 text-[15px] font-semibold text-brand-dark ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
+            className={`flex items-center gap-2.5 rounded-xl bg-cream px-3 py-3 text-[15px] font-semibold text-brand-dark ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
           >
             <span className="text-leaf-mid">
               <Icon name={b.icon} className="size-5" />
@@ -225,7 +225,7 @@ export function Benefits() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b) => (
             <li key={b.title} className="border-t border-white/15 pt-4">
-              <h3 className="font-bold text-gold-light">{b.title}</h3>
+              <h3 className="flex items-center gap-1.5 font-bold text-gold-light"><span>✦</span>{b.title}</h3>
               <p className="mt-1.5 text-sm text-white/80">{b.text}</p>
             </li>
           ))}
@@ -242,7 +242,7 @@ export function Benefits() {
 /* ---------------- ৭. আসল ছবি ও রিভিউ ---------------- */
 export function Reviews() {
   return (
-    <section id="reviews" className="section">
+    <section id="reviews" className="section bg-sand/30">
       <div className="container-x">
         <div className="mb-8">
           <h2 className="heading">আমাদের খেজুর</h2>
@@ -348,7 +348,7 @@ export function DeliveryInfo() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="self-start overflow-hidden rounded-2xl ring-1 ring-sand">
             <table className="w-full text-left text-[15px]">
-              <thead className="bg-brand text-white">
+              <thead className="bg-leaf text-white">
                 <tr>
                   <th className="px-4 py-3 font-semibold">এলাকা</th>
                   <th className="px-4 py-3 font-semibold">চার্জ</th>
@@ -597,7 +597,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-white/10 px-4 py-4 text-center text-sm text-white/50">
-        © {SITE.brand} · সর্বস্বত্ব সংরক্ষিত
+        © {new Date().getFullYear()} {SITE.brand} · সর্বস্বত্ব সংরক্ষিত
         <span className="mx-2">·</span>
         Developed by{' '}
         <a
