@@ -101,8 +101,7 @@ export function Hero() {
             <span className="text-gold-light">সরাসরি আপনার দরজায়</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">
-            আজওয়া, মাবরুম, সুক্করি, মেডজুল সহ ১০+ জাতের প্রিমিয়াম খেজুর। হাতে
-            পেয়ে, দেখে, চেখে তারপর টাকা দিন।
+            আজওয়া, মাবরুম, সুক্করি, মেডজুল সহ ১০+ জাতের প্রিমিয়াম খেজুর। হাতে পেয়ে দেখুন, চেখে দেখুন — তারপর টাকা দিন।
           </p>
           <ul className="mt-6 space-y-2 text-[15px] text-white/85">
             {points.map((pt) => (
