@@ -329,7 +329,8 @@ export function ProductSection() {
     <section id="products" className="section bg-white">
       <div className="container-x">
         <div className="text-center">
-          <h2 className="heading">পছন্দের খেজুর বেছে নিন</h2>
+          <span className="eyebrow">আমাদের পণ্য</span>
+          <h2 className="heading mt-3">পছন্দের খেজুর বেছে নিন</h2>
           <p className="mx-auto mt-3 max-w-xl text-stone-600">
             প্যাক সাইজ ও পরিমাণ বেছে “অর্ডার করুন” চাপুন — অর্ডার ফর্মে চলে
             যাবে।
