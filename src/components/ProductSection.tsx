@@ -59,7 +59,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
 
   return (
     <article
-      className="animate-card-in group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_2px_10px_-4px_rgb(63_36_16/0.12)] ring-1 ring-sand transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgb(63_36_16/0.4)] hover:ring-gold/50"
+      className="animate-card-in group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-sand"
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
     >
       {/* ---------- ছবি ও ওভারলে ---------- */}

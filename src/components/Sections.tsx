@@ -39,7 +39,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-sand bg-cream/95 backdrop-blur">
       <div className="container-x flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2">
-          <span className="font-display grid size-10 place-items-center rounded-full bg-linear-to-br from-brand to-brand-dark text-lg font-bold text-gold-light shadow-md ring-2 ring-gold/40">
+          <span className="font-display flex size-9 items-center justify-center rounded-lg bg-brand-dark text-base font-bold text-gold-light">
             খ
           </span>
           <span className="font-display text-xl font-bold text-brand-dark">
@@ -96,20 +96,18 @@ export function Hero() {
       <div className="container-x relative grid items-center gap-10 px-4 pb-16 pt-8 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pb-28 md:pt-16">
         <div className="order-2 md:order-1">
           <Countdown />
-          <h1 className="font-display mt-4 text-[2.05rem] font-bold leading-[1.3] md:text-[3.3rem] md:leading-[1.25]">
+          <h1 className="font-display mt-4 text-[2rem] font-bold leading-[1.3] md:text-[3.1rem] md:leading-[1.2]">
             ১০০% খাঁটি আমদানিকৃত খেজুর —{' '}
-            <span className="text-gold-gradient">সরাসরি আপনার দরজায়</span>
+            <span className="text-gold-light">সরাসরি আপনার দরজায়</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">
             আজওয়া, মাবরুম, সুক্করি, মেডজুল সহ ১০+ জাতের প্রিমিয়াম খেজুর। হাতে
             পেয়ে, দেখে, চেখে তারপর টাকা দিন।
           </p>
-          <ul className="mt-6 grid gap-2.5 text-[15px]">
+          <ul className="mt-6 space-y-2 text-[15px] text-white/85">
             {points.map((pt) => (
-              <li key={pt.icon} className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10 text-gold-light ring-1 ring-white/15">
-                  <Icon name={pt.icon} className="size-4" />
-                </span>
+              <li key={pt.icon} className="flex items-start gap-2">
+                <span className="mt-1 text-gold-light">✓</span>
                 {pt.text}
               </li>
             ))}
@@ -160,9 +158,9 @@ export function TrustBadges() {
         {BADGES.map((b, i) => (
           <li
             key={b.text}
-            className={`flex items-center gap-2.5 rounded-xl border border-sand px-3 py-3 text-[15px] font-semibold leading-snug text-brand-dark ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
+            className={`flex items-center gap-2.5 px-3 py-3 text-[15px] font-semibold text-brand-dark ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-cream text-brand">
+            <span className="text-leaf-mid">
               <Icon name={b.icon} className="size-5" />
             </span>
             {b.text}
@@ -194,9 +192,9 @@ export function WhyUs() {
           <h2 className="heading mt-2">বাগান থেকে আপনার ঘরে</h2>
           <ul className="mt-6 space-y-4">
             {WHY_US.map((w) => (
-              <li key={w.title} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-brand">
-                  <Icon name={w.icon} className="size-6" />
+              <li key={w.title} className="flex gap-3">
+                <span className="mt-0.5 text-leaf-mid shrink-0">
+                  <Icon name={w.icon} className="size-5" />
                 </span>
                 <div>
                   <h3 className="font-bold text-brand-dark">{w.title}</h3>
@@ -226,14 +224,9 @@ export function Benefits() {
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b) => (
-            <li
-              key={b.title}
-              className="rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10"
-            >
-              <h3 className="flex items-center gap-2 text-lg font-bold text-gold-light">
-                <Icon name="leaf" className="size-5" /> {b.title}
-              </h3>
-              <p className="mt-1.5 text-white/85">{b.text}</p>
+            <li key={b.title} className="border-t border-white/15 pt-4">
+              <h3 className="font-bold text-gold-light">{b.title}</h3>
+              <p className="mt-1.5 text-sm text-white/80">{b.text}</p>
             </li>
           ))}
         </ul>
@@ -403,15 +396,12 @@ export function DeliveryInfo() {
                 d: 'Steadfast, Pathao, RedX — ট্র্যাকিং নম্বর SMS-এ পাঠানো হবে।',
               },
             ].map((x) => (
-              <div key={x.t} className="flex gap-3 rounded-xl bg-cream p-4">
-                <Icon
-                  name="check"
-                  className="mt-0.5 size-5 shrink-0 text-leaf-mid"
-                />
-                <div>
-                  <h3 className="font-bold text-brand-dark">{x.t}</h3>
-                  <p className="text-[15px] text-stone-600">{x.d}</p>
-                </div>
+              <div
+                key={x.t}
+                className="border-b border-sand py-3 last:border-0"
+              >
+                <h3 className="font-bold text-brand-dark">{x.t}</h3>
+                <p className="mt-0.5 text-[15px] text-stone-600">{x.d}</p>
               </div>
             ))}
           </div>
@@ -470,7 +460,7 @@ export function GiftWholesale() {
               },
             ].map((x) => (
               <li key={x.t} className="flex gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-brand">
+                <span className="mt-0.5 shrink-0 text-leaf-mid">
                   <Icon name={x.i} className="size-5" />
                 </span>
                 <div>
@@ -606,8 +596,38 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/10 px-4 py-4 text-center text-sm text-white/60">
+      <p className="border-t border-white/10 px-4 py-4 text-center text-sm text-white/50">
         © {SITE.brand} · সর্বস্বত্ব সংরক্ষিত
+        <span className="mx-2">·</span>
+        Developed by{' '}
+        <a
+          href="https://hakimcolorportfolio.vercel.app/"
+          target="_blank"
+          rel="noopener"
+          className="text-white/70 hover:text-white"
+        >
+          Hakim Color
+        </a>
+        <span className="mx-2">·</span>
+        <a
+          href="https://www.linkedin.com/in/hakimcolor/"
+          target="_blank"
+          rel="noopener"
+          className="text-white/70 hover:text-white"
+        >
+          LinkedIn
+        </a>
+        <span className="mx-2">·</span>
+        <a href="tel:+8801818777856" className="text-white/70 hover:text-white">
+          +880 1818-777856
+        </a>
+        <span className="mx-2">·</span>
+        <a
+          href="mailto:hakimcolor777@gmail.com"
+          className="text-white/70 hover:text-white"
+        >
+          hakimcolor777@gmail.com
+        </a>
       </p>
     </footer>
   );
