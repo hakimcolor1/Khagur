@@ -47,19 +47,19 @@ export function Header() {
           </span>
         </Link>
         <nav className="hidden items-center gap-6 text-[15px] font-medium text-brand md:flex">
-          <a href="#products" className="hover:text-leaf-mid">
+          <a href="#products" className="hover:text-leaf-mid hover:underline underline-offset-4">
             প্রোডাক্ট
           </a>
-          <a href="#why" className="hover:text-leaf-mid">
+          <a href="#why" className="hover:text-leaf-mid hover:underline underline-offset-4">
             কেন আমরা
           </a>
-          <a href="#delivery" className="hover:text-leaf-mid">
+          <a href="#delivery" className="hover:text-leaf-mid hover:underline underline-offset-4">
             ডেলিভারি
           </a>
-          <a href="#gift" className="hover:text-leaf-mid">
+          <a href="#gift" className="hover:text-leaf-mid hover:underline underline-offset-4">
             গিফট ও হোলসেল
           </a>
-          <a href="#faq" className="hover:text-leaf-mid">
+          <a href="#faq" className="hover:text-leaf-mid hover:underline underline-offset-4">
             প্রশ্নোত্তর
           </a>
         </nav>
