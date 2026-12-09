@@ -338,7 +338,8 @@ export function DeliveryInfo() {
     <section id="delivery" className="section bg-white">
       <div className="container-x">
         <div className="text-center">
-          <h2 className="heading">সারা বাংলাদেশে ৬৪ জেলায় ডেলিভারি</h2>
+          <span className="eyebrow">ডেলিভারি ও পেমেন্ট</span>
+          <h2 className="heading mt-3">সারা বাংলাদেশে ৬৪ জেলায় ডেলিভারি</h2>
           <p className="mt-2 text-stone-600">
             ক্যাশ অন ডেলিভারি — পণ্য হাতে না পেয়ে টাকা নয়
           </p>
