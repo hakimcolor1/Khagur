@@ -483,6 +483,7 @@ export function Faq() {
       <div className="container-x max-w-3xl">
         <div className="mb-8 text-center">
           <h2 className="heading">সাধারণ প্রশ্নোত্তর</h2>
+          <p className="mt-2 text-stone-500 text-[15px]">আপনার মনে যে প্রশ্ন আসছে, সম্ভবত এখানেই উত্তর আছে।</p>
         </div>
         <div className="mt-8 space-y-3">
           {FAQS.map((f) => (
