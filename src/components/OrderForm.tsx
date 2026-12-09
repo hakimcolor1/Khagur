@@ -235,7 +235,8 @@ export function OrderForm() {
     >
       <div className="container-x">
         <div className="text-center">
-          <h2 className="heading">অর্ডার করুন</h2>
+          <span className="eyebrow">অর্ডার ফর্ম</span>
+          <h2 className="heading mt-3">অর্ডার করুন</h2>
           <p className="mt-2 text-stone-600">
             অর্ডারের পর আমরা কল করে কনফার্ম করব। টাকা দেবেন পণ্য হাতে পেয়ে।
           </p>
