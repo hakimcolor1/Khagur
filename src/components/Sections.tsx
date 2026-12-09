@@ -16,7 +16,7 @@ export function TopBar() {
       <div className="container-x flex items-center justify-between gap-2 px-4 py-2">
         <p className="flex items-center gap-1.5 whitespace-nowrap font-medium">
           <Icon name="truck" className="size-4 shrink-0" />
-          <span className="sm:hidden">সারাদেশে ক্যাশ অন ডেলিভারি</span>
+          <span className="sm:hidden">🚚 সারাদেশে ক্যাশ অন ডেলিভারি</span>
           <span className="hidden sm:inline">
             সারা বাংলাদেশে ক্যাশ অন ডেলিভারি · {taka(FREE_DELIVERY_MIN)}+ অর্ডারে ডেলিভারি ফ্রি
           </span>
