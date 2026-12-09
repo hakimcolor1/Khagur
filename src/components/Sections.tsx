@@ -242,7 +242,8 @@ export function Reviews() {
     <section id="reviews" className="section bg-sand/30">
       <div className="container-x">
         <div className="mb-8">
-          <h2 className="heading">আমাদের খেজুর</h2>
+          <span className="eyebrow">আমাদের স্টকের ছবি</span>
+          <h2 className="heading mt-3">আমাদের খেজুর</h2>
           <p className="mt-2 text-stone-600">
             সব ছবি আমাদের নিজেদের স্টকের — যা দেখছেন, তাই পাবেন।
           </p>
