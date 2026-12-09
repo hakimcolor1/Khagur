@@ -416,10 +416,8 @@ export function GiftWholesale() {
     <section id="gift" className="section bg-sand/60">
       <div className="container-x grid gap-10 md:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
-            গিফট ও হোলসেল
-          </p>
-          <h2 className="heading mt-2">উপহার, কর্পোরেট ও পাইকারি অর্ডার</h2>
+          <span className="eyebrow">গিফট ও হোলসেল</span>
+          <h2 className="heading mt-3">উপহার, কর্পোরেট ও পাইকারি অর্ডার</h2>
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="relative aspect-square overflow-hidden rounded-xl">
               <Image
