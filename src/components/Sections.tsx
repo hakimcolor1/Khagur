@@ -185,10 +185,8 @@ export function WhyUs() {
           />
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
-            আমাদের বিশেষত্ব
-          </p>
-          <h2 className="heading mt-2">বাগান থেকে আপনার ঘরে</h2>
+          <span className="eyebrow">আমাদের বিশেষত্ব</span>
+          <h2 className="heading mt-3">বাগান থেকে আপনার ঘরে</h2>
           <ul className="mt-6 space-y-4">
             {WHY_US.map((w) => (
               <li key={w.title} className="flex gap-3">
