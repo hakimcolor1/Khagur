@@ -251,7 +251,7 @@ export function OrderForm() {
           {/* ---------- বাম: তথ্য ---------- */}
           <div className="space-y-6">
             {/* প্রোডাক্ট */}
-            <fieldset className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand md:p-6">
+            <fieldset className="rounded-2xl bg-white p-4 shadow ring-1 ring-sand md:p-6">
               <legend className="sr-only">প্রোডাক্ট</legend>
               <h3 className="text-lg font-bold text-brand-dark">
                 প্রোডাক্ট ও পরিমাণ
@@ -350,7 +350,7 @@ export function OrderForm() {
             </fieldset>
 
             {/* ঠিকানা */}
-            <fieldset className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand md:p-6">
+            <fieldset className="rounded-2xl bg-white p-4 shadow ring-1 ring-sand md:p-6">
               <legend className="sr-only">আপনার তথ্য</legend>
               <h3 className="text-lg font-bold text-brand-dark">আপনার তথ্য</h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -479,7 +479,7 @@ export function OrderForm() {
             </fieldset>
 
             {/* পেমেন্ট */}
-            <fieldset className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand md:p-6">
+            <fieldset className="rounded-2xl bg-white p-4 shadow ring-1 ring-sand md:p-6">
               <legend className="sr-only">পেমেন্ট</legend>
               <h3 className="text-lg font-bold text-brand-dark">
                 পেমেন্ট পদ্ধতি
