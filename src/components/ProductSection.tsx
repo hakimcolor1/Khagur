@@ -63,7 +63,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
     >
       {/* ---------- ছবি ও ওভারলে ---------- */}
-      <div className="relative aspect-16/10 overflow-hidden bg-sand sm:aspect-4/3">
+      <div className="relative aspect-16/10 overflow-hidden bg-sand sm:aspect-3/2">
         <Image
           src={p.image}
           alt={p.imageAlt}
