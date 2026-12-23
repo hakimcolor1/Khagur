@@ -13,7 +13,7 @@ import { taka, toBn } from '@/lib/format';
 export function TopBar() {
   return (
     <div className="bg-leaf text-[13px] text-white sm:text-sm">
-      <div className="container-x flex items-center justify-between gap-2 px-4 py-2">
+      <div className="container-x flex items-center justify-between gap-2 px-4 py-2.5">
         <p className="flex items-center gap-1.5 whitespace-nowrap font-medium">
           <Icon name="truck" className="size-4 shrink-0" />
           <span className="sm:hidden">🚚 সারাদেশে ক্যাশ অন ডেলিভারি</span>
