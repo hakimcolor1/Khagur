@@ -546,7 +546,7 @@ export function Footer() {
               </a>
             </li>
           </ul>
-          <div className="mt-4 flex gap-3 text-sm">
+          <div className="mt-4 flex gap-2 text-sm">
             <a
               href={SITE.social.facebook}
               target="_blank"
