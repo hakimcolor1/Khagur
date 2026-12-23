@@ -122,7 +122,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
       </div>
 
       {/* ---------- তথ্য ---------- */}
-      <div className="flex flex-1 flex-col p-4 lg:p-5">
+      <div className="flex flex-1 flex-col p-4 lg:p-6">
         {isSingle ? (
           <>
             <ul className="flex flex-wrap gap-1.5" aria-label="স্বাদ">
