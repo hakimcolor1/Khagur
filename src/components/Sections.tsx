@@ -151,7 +151,7 @@ export function TrustBadges() {
   return (
     <section
       aria-label="আমাদের প্রতিশ্রুতি"
-      className="bg-white px-4 py-6 md:py-8"
+      className="bg-white px-4 py-7 md:py-10"
     >
       <ul className="container-x grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
         {BADGES.map((b, i) => (
