@@ -37,7 +37,7 @@ export function TopBar() {
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-sand bg-cream/95 backdrop-blur">
-      <div className="container-x flex items-center justify-between px-4 py-2.5">
+      <div className="container-x flex items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2">
           <span className="font-display flex size-9 items-center justify-center rounded-full bg-brand-dark text-base font-bold text-gold-light ring-2 ring-gold/30">
             খ
