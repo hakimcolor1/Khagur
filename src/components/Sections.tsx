@@ -477,7 +477,7 @@ export function GiftWholesale() {
 /* ---------------- ১১. FAQ ---------------- */
 export function Faq() {
   return (
-    <section id="faq" className="section">
+    <section id="faq" className="section bg-cream/40">
       <div className="container-x max-w-3xl">
         <div className="mb-8 text-center">
           <h2 className="heading">সাধারণ প্রশ্নোত্তর</h2>
