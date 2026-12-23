@@ -509,7 +509,7 @@ export function Faq() {
 export function Footer() {
   return (
     <footer className="bg-brand-dark text-white/80">
-      <div className="container-x grid gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="container-x grid gap-8 px-4 py-14 md:grid-cols-3">
         <div>
           <p className="text-xl font-bold text-white">{SITE.brand}</p>
           <p className="mt-2 text-[15px]">
