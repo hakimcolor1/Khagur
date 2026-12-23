@@ -173,7 +173,7 @@ export function TrustBadges() {
 /* ---------------- ৫. কেন আমাদের খেজুর ---------------- */
 export function WhyUs() {
   return (
-    <section id="why" className="section bg-white">
+    <section id="why" className="section bg-cream/50">
       <div className="container-x grid items-center gap-10 md:grid-cols-2">
         <div className="relative aspect-3/2 overflow-hidden rounded-2xl md:aspect-4/3">
           <Image
