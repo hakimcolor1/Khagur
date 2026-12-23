@@ -268,7 +268,7 @@ export function Reviews() {
         </ul>
 
         <div className="mt-14 border-t border-sand pt-10">
-          <h3 className="text-xl font-bold text-brand-dark md:text-2xl">
+          <h3 className="text-2xl font-bold text-brand-dark md:text-3xl">
             ক্রেতাদের মতামত
           </h3>
           {REVIEWS.length > 0 ? (
