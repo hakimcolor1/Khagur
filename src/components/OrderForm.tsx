@@ -569,7 +569,7 @@ export function OrderForm() {
 
           {/* ---------- ডান: অর্ডার সামারি ---------- */}
           <aside className="lg:sticky lg:top-20 lg:self-start">
-            <div className="rounded-2xl bg-white p-5 shadow-md ring-1 ring-sand">
+            <div className="rounded-2xl bg-white p-5 shadow-lg ring-1 ring-sand">
               <h3 className="text-lg font-bold text-brand-dark">
                 অর্ডার সামারি
               </h3>
