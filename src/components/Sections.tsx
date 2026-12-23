@@ -367,7 +367,7 @@ export function DeliveryInfo() {
                     <td className="whitespace-nowrap px-4 py-3">{z.time}</td>
                   </tr>
                 ))}
-                <tr className="border-t border-sand bg-leaf-mid/10">
+                <tr className="border-t border-sand bg-leaf-mid/15">
                   <td colSpan={3} className="px-4 py-3 font-semibold text-leaf">
                     {taka(FREE_DELIVERY_MIN)} বা তার বেশি অর্ডারে ডেলিভারি
                     সম্পূর্ণ ফ্রি!
