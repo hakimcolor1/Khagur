@@ -206,7 +206,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
           <div className="flex items-end justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-[1.75rem] font-bold leading-none text-leaf">
+                <span className="text-[1.9rem] font-bold leading-none text-leaf">
                   {taka(pack.price)}
                 </span>
                 {pack.oldPrice && (
