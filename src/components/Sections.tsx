@@ -487,7 +487,7 @@ export function Faq() {
           {FAQS.map((f) => (
             <details
               key={f.q}
-              className="group rounded-xl bg-white ring-1 ring-sand"
+              className="group rounded-xl bg-white ring-1 ring-sand open:ring-leaf-mid/40 open:shadow-sm"
             >
               <summary className="flex items-center justify-between gap-3 px-5 py-4 text-[17px] font-semibold text-brand-dark">
                 {f.q}
